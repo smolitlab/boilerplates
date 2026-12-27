@@ -44,16 +44,10 @@ else
   yellow "mise bereits vorhanden."
 fi
 
-# Install all tools with mise
-# Copy config.toml to mise config directory
-blue "[6/16] config.toml nach mise kopieren"
+# Feste Versionen und Pruefsummen, siehe dotfiles/mise
+blue "[6/16] mise-Konfiguration kopieren und Werkzeuge installieren"
 mkdir -p "$HOME/.config/mise"
-if [ -f "$(dirname "$0")/config.toml" ]; then
-  cp "$(dirname "$0")/config.toml" "$HOME/.config/mise/config.toml"
-  green "config.toml erfolgreich kopiert."
-else
-  yellow "config.toml nicht gefunden, bitte manuell kopieren."
-fi
+cp "$(dirname "$0")/dotfiles/mise/config.toml" "$(dirname "$0")/dotfiles/mise/mise.lock" "$HOME/.config/mise/"
 mise install
 
 blue "[7/16] VS Code Remote Settings"
